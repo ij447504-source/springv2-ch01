@@ -3,7 +3,8 @@ package com.metacoding.springv2.auth;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.Errors;
 import org.springframework.web.bind.annotation.*;
-import com.metacoding.springv2.core.util.Resp;
+
+import com.metacoding.springv2._core.util.Resp;
 import com.metacoding.springv2.user.UserService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -14,6 +15,10 @@ public class AuthController {
 
     private final UserService userService;
 
+    // ssar, cos -> 실패
+    // love -> 성공
+    // post : http://localhost:8080/join
+    // BODY(json) -> {username, password, email}
     @PostMapping("/join")
     public ResponseEntity<?> join(@Valid @RequestBody AuthRequest.JoinDTO requestDTO, Errors errors) {
         var responseDTO = userService.회원가입(requestDTO);
@@ -32,4 +37,3 @@ public class AuthController {
         return Resp.ok(responseDTO);
     }
 }
-

@@ -1,7 +1,5 @@
-package com.metacoding.springv2.core.config;
+package com.metacoding.springv2._core.config;
 
-import com.metacoding.springv2.core.filter.JwtAuthorizationFilter;
-import com.metacoding.springv2.core.util.*;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.*;
@@ -11,6 +9,10 @@ import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 import org.springframework.web.cors.*;
+
+import com.metacoding.springv2._core.filter.JwtAuthorizationFilter;
+import com.metacoding.springv2._core.util.*;
+
 import java.util.List;
 
 @RequiredArgsConstructor
@@ -64,7 +66,8 @@ public class SecurityConfig {
         // 서버가 클라이언트의 상태를 유지하지 않게 됩니다.
         http.sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS));
 
-        // 6. 필터 추가: JWT 인증 필터를 UsernamePasswordAuthenticationFilter 이전에 등록하여 JWT 유효성 검사를 수행합니다.
+        // 6. 필터 추가: JWT 인증 필터를 UsernamePasswordAuthenticationFilter 이전에 등록하여 JWT 유효성
+        // 검사를 수행합니다.
         http.addFilterBefore(new JwtAuthorizationFilter(jwtProvider), UsernamePasswordAuthenticationFilter.class);
 
         // 7. CORS 필터 설정
@@ -73,18 +76,20 @@ public class SecurityConfig {
         // 8. 예외 처리 핸들러 설정: 인증 및 권한 오류 발생 시 커스텀 응답을 반환합니다.
         // 401 (인증 실패)와 403 (권한 부족) 에러에 대한 응답을 처리합니다.
         http.exceptionHandling(ex -> ex
-                .authenticationEntryPoint((request, response, authException) -> RespFilter.fail(response, 401, "로그인 후 이용해주세요"))
-                .accessDeniedHandler((request, response, accessDeniedException) -> RespFilter.fail(response, 403, "권한이 없습니다"))
-        );
+                .authenticationEntryPoint(
+                        (request, response, authException) -> RespFilter.fail(response, 401, "로그인 후 이용해주세요"))
+                .accessDeniedHandler(
+                        (request, response, accessDeniedException) -> RespFilter.fail(response, 403, "권한이 없습니다")));
 
         // 9. 권한 부여 설정: URL 패턴에 따라 접근 권한을 정의합니다. (AuthorizationFilter)
         // 가장 구체적인 경로를 먼저 설정해야 올바르게 동작합니다.
         http.authorizeHttpRequests(
                 authorize -> authorize
                         .requestMatchers("/api/admin/**").hasRole("ADMIN")
-                        .requestMatchers("/api/users/**", "/api/boards/**", "/api/replies/**").hasAnyRole("USER", "ADMIN")
-                        .anyRequest().permitAll()
-        );
+                        .requestMatchers("/api/users/**", "/api/boards/**", "/api/replies/**")
+                        .hasAnyRole("USER", "ADMIN")
+                        // .requestMatchers("/health").authenticated()
+                        .anyRequest().permitAll());
 
         return http.build();
     }

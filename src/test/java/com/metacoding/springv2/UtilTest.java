@@ -6,12 +6,12 @@ import org.springframework.context.annotation.Import;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.Authentication;
 import org.springframework.mock.web.MockHttpServletRequest;
-import com.metacoding.springv2.core.util.*;
+
+import com.metacoding.springv2._core.util.*;
 import com.metacoding.springv2.user.User;
 import jakarta.servlet.http.HttpServletRequest;
 
-
-@Import({JwtUtil.class, JwtProvider.class})  // import 추가
+@Import({ JwtUtil.class, JwtProvider.class }) // import 추가
 @DataJpaTest
 public class UtilTest {
 
@@ -20,19 +20,19 @@ public class UtilTest {
 
     // user 객체 생성
     private User user = User.builder()
-    .id(1)
-    .username("ssar")
-    .roles("ROLE_USER")
-    .build();
+            .id(1)
+            .username("ssar")
+            .roles("ROLE_USER")
+            .build();
 
-     // 토큰 요청을 위한 데이터
+    // 토큰 요청을 위한 데이터
     private HttpServletRequest httpServletRequest(User user) {
-        String bearerToken = JwtUtil.create(user);  // 토큰 생성
+        String bearerToken = JwtUtil.create(user); // 토큰 생성
         MockHttpServletRequest request = new MockHttpServletRequest(); // 요청 객체 생성
-        request.addHeader(JwtUtil.HEADER, bearerToken ); // 요청 헤더에 토큰 추가
+        request.addHeader(JwtUtil.HEADER, bearerToken); // 요청 헤더에 토큰 추가
         return request;
     }
-        
+
     @Test
     public void jwtUtil_test() {
         // Given
@@ -45,7 +45,7 @@ public class UtilTest {
         System.out.println("jwt : " + jwt);
         System.out.println("userID : " + decodedToken.getId());
         System.out.println("username: " + decodedToken.getUsername());
-        System.out.println("roles: " + decodedToken.getRoles());     
+        System.out.println("roles: " + decodedToken.getRoles());
     }
 
     @Test

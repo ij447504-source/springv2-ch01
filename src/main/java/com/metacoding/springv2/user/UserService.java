@@ -4,9 +4,11 @@ import java.util.*;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
+import com.metacoding.springv2._core.handler.ex.*;
+import com.metacoding.springv2._core.util.JwtUtil;
 import com.metacoding.springv2.auth.*;
-import com.metacoding.springv2.core.handler.ex.*;
-import com.metacoding.springv2.core.util.JwtUtil;
+
 import lombok.RequiredArgsConstructor;
 
 @Transactional(readOnly = true) // 변경감지 생략
@@ -16,7 +18,7 @@ public class UserService {
 
     private final UserRepository userRepository;
     private final BCryptPasswordEncoder bCryptPasswordEncoder; // 비밀번호 암호화
-    
+
     @Transactional
     public AuthResponse.DTO 회원가입(AuthRequest.JoinDTO requestDTO) {
         if (userRepository.findByUsername(requestDTO.username()).isPresent())
